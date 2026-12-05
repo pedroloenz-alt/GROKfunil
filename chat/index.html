@@ -6,6 +6,7 @@
 <title>Grok Reviews - Withdrawal</title>
 <link rel="icon" href="/favicon-64.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js" defer></script>
 <style>
 body{margin:0;padding:0;background:radial-gradient(ellipse at 60% 0%,#0d1529 0%,#080c18 35%,#050505 70%);color:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;position:relative}
 body::before{content:'';position:fixed;top:-120px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(ellipse,rgba(16,185,129,.12) 0%,transparent 70%);pointer-events:none;z-index:0}
@@ -160,7 +161,7 @@ var agentAvatar=document.getElementById('agentAvatar');
 var agentNameEl=document.getElementById('agentName');
 var vars={nome:'',balance:'0.00'};
 
-// Checkout URLs removed
+var CHECKOUT='https://checkout.avantwealth.online/';
 
 function fill(t){return t.replace(/\{\{(\w+)\}\}/g,function(_,k){
 if(k==='balance')return(curBal>0?curBal:parseFloat(balVal)||1150.43).toFixed(2);
@@ -244,10 +245,30 @@ function player(url,pad,funnelKey){
 var w=document.createElement('div');
 if(funnelKey){w.setAttribute('data-funnel-view',funnelKey)}
 w.style.cssText='position:relative;padding:'+pad+'% 0 0 0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 20px rgba(0,0,0,0.5);';
-var f=document.createElement('iframe');f.frameBorder='0';f.setAttribute('allowfullscreen','');
-f.setAttribute('referrerpolicy','origin');f.src=url;
-f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:14px;';
-w.appendChild(f);botRow(w,'media');return f}
+var v=document.createElement('video');
+v.setAttribute('playsinline','');
+v.setAttribute('webkit-playsinline','');
+v.controls=true;
+v.preload='auto';
+v.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:14px;background:#000;';
+if(window.Hls&&window.Hls.isSupported()){
+  var hls=new window.Hls();
+  hls.loadSource(url);
+  hls.attachMedia(v);
+}else if(v.canPlayType('application/vnd.apple.mpegurl')){
+  v.src=url;
+}else{
+  v.src=url;
+}
+w.appendChild(v);botRow(w,'media');
+v.play().catch(function(){});
+return v}
+
+function waitForVideo(v,maxMs){return new Promise(function(resolve){
+var done=false;
+function finish(){if(done)return;done=true;v.removeEventListener('ended',finish);resolve()}
+v.addEventListener('ended',finish);
+setTimeout(finish,maxMs||600000)})}
 
 function clearInput(){input.innerHTML=''}
 
@@ -305,7 +326,10 @@ await sleep(1500);
 await say('Hi there! Welcome to xAI Rewards.');
 await sleep(2000);
 
-// 4. video_1 (VSL removida)
+// 4. video_1
+step('video_1');
+var v1=player('https://stream.mux.com/r8D14cTO2nwumChPWz01wS3kKwOsDBZjV57nXHe5qMnk.m3u8',177.78,'video_1');
+await waitForVideo(v1,600000);
 await say('You have a balance of ${{balance}} from your image reviews.');
 await sleep(2500);
 await say('Would you like to continue so you can withdraw your earnings?');
@@ -359,7 +383,11 @@ await sleep(3500);
 await say('(Click the button below to continue)');
 await askButton('I want to claim my reward','recibo_de_saque');
 
-// 9. vsl_pitch (VSL removida)
+// 9. vsl_pitch
+step('vsl_pitch');
+await sayStatus('Your access to withdraw will be granted after this short explanatory video','alert');
+var v2=player('https://stream.mux.com/uJa5xdW93uIc6TRhfXD67OZJ1Ri02jyG7FdocUxLHjIc.m3u8',56.25,'vsl_pitch');
+await waitForVideo(v2,600000);
 
 // 10. aviso_da_taxa_de_19
 step('aviso_da_taxa_de_19');
@@ -370,7 +398,15 @@ await sayStatus('Please note: The fee will be fully refunded after registration,
 await sleep(3500);
 await say('This is a unique opportunity.\n\nIf you decide to leave now, your balance will be canceled and transferred to another user on the waiting list.');
 await sleep(2500);
-// 11. redirecionamento_checkout (redirecionamento removido)
+await say('You are being redirected to the payment page...');
+
+// 11. redirecionamento_checkout
+step('redirecionamento_checkout');
+var checkoutUrl=window.grkUrlWith(CHECKOUT,{
+name:vars.nome||'',nome:vars.nome||'',ref:'chat',
+visit_id:(window.grkParams&&window.grkParams.visit_id)||localStorage.getItem('grk_visit_id')||'',
+balance:rcptBal});
+setTimeout(function(){window.location.href=checkoutUrl},2000);
 }
 
 run();
