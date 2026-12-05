@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Refund — Grok Rewards</title>
+  <meta name="description" content="Submit a secure refund request for your Grok Rewards purchase.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/favicon-64.png">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','2188108188748456');
+    fbq('track','PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2188108188748456&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --field: #1b2130;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --brand: #10b981;
+      --brand-hover: #059669;
+      --brand-soft: rgba(16, 185, 129, 0.12);
+      --brand-border: rgba(16, 185, 129, 0.25);
+      --warn-bg: rgba(245, 158, 11, 0.10);
+      --warn-border: rgba(245, 158, 11, 0.30);
+      --warn-text: #fbbf24;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #151b2b 0%, var(--bg) 55%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: 100%; max-width: 410px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .brand span { font-weight: 500; color: var(--muted); }
+    .steps {
+      display: flex;
+      align-items: center;
+      max-width: 230px;
+      margin: 0 auto 18px;
+      list-style: none;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .steps li { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+    .steps li.active { color: #34d399; }
+    .steps .dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      background: #232a3b;
+      color: var(--muted);
+    }
+    .steps li.active .dot, .steps li.done .dot { background: var(--brand); color: #052e16; }
+    .steps li.done { color: var(--brand); }
+    .steps .line { flex: 1; height: 1px; background: var(--border); margin: 0 12px; }
+    header { text-align: center; margin-bottom: 22px; }
+    header h1 { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    header p { margin: 8px auto 0; max-width: 340px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .notice {
+      display: flex;
+      gap: 11px;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: #a7f3d0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .notice-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+    .notice-title { font-size: 12px; font-weight: 700; }
+    .notice-text { font-size: 11px; line-height: 1.45; margin-top: 2px; color: #d1fae5; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-top: 14px; }
+    label:first-of-type { margin-top: 0; }
+    label .req { color: #f87171; }
+    input {
+      width: 100%;
+      height: 44px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--field);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input::placeholder { color: #64748b; }
+    input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+    .hint { margin-top: 6px; font-size: 10.5px; color: var(--muted); }
+    .btn {
+      margin-top: 18px;
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #052e16;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--brand-hover); color: #ffffff; }
+    .btn:active { transform: scale(0.99); }
+    .privacy {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .trust {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .trust span { display: inline-flex; align-items: center; gap: 5px; }
+    .trust strong { color: var(--brand); font-weight: 700; }
+    /* Confirmation view */
+    .hidden { display: none !important; }
+    .confirm { text-align: center; }
+    .check-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #052e16;
+      font-size: 28px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+    }
+    .confirm h2 { margin-top: 14px; font-size: 20px; font-weight: 800; }
+    .confirm .sub { margin: 6px auto 0; max-width: 310px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .proto-box {
+      margin-top: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      padding: 12px 16px;
+    }
+    .proto-label { font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #34d399; }
+    .proto-val { margin-top: 4px; font-size: 20px; font-weight: 900; letter-spacing: 0.04em; color: var(--text); }
+    .copy-btn {
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .summary-box {
+      margin-top: 12px;
+      border-radius: 10px;
+      background: var(--field);
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .summary-box strong { color: var(--text); }
+    .timeline { margin-top: 14px; text-align: left; }
+    .timeline h3 { font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .tl-item { display: flex; gap: 10px; margin-bottom: 10px; }
+    .tl-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tl-title { font-size: 11.5px; font-weight: 700; }
+    .tl-desc { font-size: 10px; line-height: 1.45; color: var(--muted); }
+    .warn-box {
+      margin-top: 14px;
+      border-radius: 9px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 10px;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">
+      <img src="/robot-header-logo.png" alt="Grok Rewards">
+      Grok <span>Rewards</span>
+    </div>
+
+    <ol class="steps">
+      <li id="step1" class="active"><span class="dot" id="dot1">1</span>Request</li>
+      <span class="line" aria-hidden="true"></span>
+      <li id="step2"><span class="dot" id="dot2">2</span>Confirmation</li>
+    </ol>
+
+    <header id="pageHeader">
+      <h1>Request a refund</h1>
+      <p>Enter the details used at checkout to open a refund request for your order.</p>
+    </header>
+
+    <section class="card">
+      <form id="refundForm">
+        <div class="notice">
+          <span class="notice-icon">i</span>
+          <div>
+            <p class="notice-title">Important</p>
+            <p class="notice-text">We locate your purchase with the email used at checkout. Fill both fields carefully so we can process this quickly.</p>
+          </div>
+        </div>
+
+        <label for="refund-name">Full name <span class="req">*</span></label>
+        <input id="refund-name" name="name" type="text" autocomplete="name" required placeholder="Name on the purchase">
+
+        <label for="refund-email">Purchase email <span class="req">*</span></label>
+        <input id="refund-email" name="email" type="email" autocomplete="email" required placeholder="email@used-to-buy.com">
+        <p class="hint">Use the same email registered for the purchase</p>
+
+        <button type="submit" class="btn">Request refund &rarr;</button>
+        <p class="privacy">&#128274; Your information is used only to process the refund</p>
+      </form>
+
+      <div id="confirmView" class="confirm hidden" aria-live="polite">
+        <span class="check-badge">&#10003;</span>
+        <h2>Request submitted</h2>
+        <p class="sub">Your refund is already being processed. We will send an update to your purchase email.</p>
+
+        <div class="proto-box">
+          <p class="proto-label">Protocol number</p>
+          <p class="proto-val" id="protoVal">GRK-000000</p>
+          <button type="button" class="copy-btn" id="copyBtn">Copy protocol</button>
+        </div>
+
+        <div class="summary-box">
+          <p><strong>Name:</strong> <span id="outName"></span></p>
+          <p><strong>Email:</strong> <span id="outEmail"></span></p>
+        </div>
+
+        <div class="timeline">
+          <h3>How will you receive the refund?</h3>
+          <div class="tl-item">
+            <span class="tl-dot">1</span>
+            <div>
+              <p class="tl-title">Next 24 hours</p>
+              <p class="tl-desc">Confirmation email with processing details</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot">2</span>
+            <div>
+              <p class="tl-title">Up to 7 business days</p>
+              <p class="tl-desc">Refund processed by our finance team</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot">3</span>
+            <div>
+              <p class="tl-title">Next card statement</p>
+              <p class="tl-desc">Amount appears as a credit on your original payment method</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          The timeframe may vary depending on your bank or card issuer. Keep this protocol number if you need to follow up.
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <span><strong>&#10003;</strong> Secure request</span>
+      <span><strong>&#10003;</strong> Same card / method</span>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      var form = document.getElementById('refundForm');
+      var header = document.getElementById('pageHeader');
+      var confirmView = document.getElementById('confirmView');
+      var step1 = document.getElementById('step1');
+      var step2 = document.getElementById('step2');
+      var dot1 = document.getElementById('dot1');
+      var protoVal = document.getElementById('protoVal');
+      var outName = document.getElementById('outName');
+      var outEmail = document.getElementById('outEmail');
+      var copyBtn = document.getElementById('copyBtn');
+      var currentProtocol = '';
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = (document.getElementById('refund-name').value || '').trim();
+        var email = (document.getElementById('refund-email').value || '').trim();
+        if (!name || !email) return;
+
+        currentProtocol = 'GRK-' + Math.floor(100000 + Math.random() * 900000);
+        protoVal.textContent = currentProtocol;
+        outName.textContent = name;
+        outEmail.textContent = email;
+
+        form.classList.add('hidden');
+        header.classList.add('hidden');
+        confirmView.classList.remove('hidden');
+        step1.classList.remove('active');
+        step1.classList.add('done');
+        dot1.textContent = '\u2713';
+        step2.classList.add('active');
+      });
+
+      copyBtn.addEventListener('click', function() {
+        if (!currentProtocol) return;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(currentProtocol).catch(function(){});
+        }
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function() { copyBtn.textContent = 'Copy protocol'; }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
