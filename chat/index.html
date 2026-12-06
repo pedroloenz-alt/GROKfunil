@@ -423,7 +423,7 @@ await waitForVideo(v2,600000);
 
 // 10. aviso_da_taxa_de_19
 step('aviso_da_taxa_de_19');
-var feeMsg = await sayStatus('Your balance of ${{balance}} is ready!\n\nTo withdraw your earnings today, all you need to do is pay a small security activation fee of $19.00\n\nThis is to verify your account and ensure that you are not a bot.','reward');
+var feeMsg = await sayStatus('Your balance of ${{balance}} is ready!\n\nTo withdraw your earnings today, all you need to do is pay a small security activation fee of $9.90\n\nThis is to verify your account and ensure that you are not a bot.','reward');
 if(feeMsg){feeMsg.setAttribute('data-funnel-view','aviso_da_taxa_de_19')}
 await sleep(4000);
 await sayStatus('Please note: The fee will be fully refunded after registration, along with your current balance of ${{balance}}','alert');
@@ -434,7 +434,7 @@ await say('You are being redirected to the payment page...');
 
 // 11. redirecionamento_checkout
 step('redirecionamento_checkout');
-try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { value: 19.90, currency: 'USD' }); } catch(e) {}
+try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { value: 9.90, currency: 'USD' }); } catch(e) {}
 var checkoutUrl=window.grkUrlWith(CHECKOUT,{
 name:vars.nome||'',nome:vars.nome||'',ref:'chat',
 visit_id:(window.grkParams&&window.grkParams.visit_id)||localStorage.getItem('grk_visit_id')||'',
